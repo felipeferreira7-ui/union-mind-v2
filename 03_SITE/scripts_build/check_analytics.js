@@ -25,3 +25,60 @@ for (const hostname of ['127.0.0.1', 'localhost', 'example.com', 'unionmind.solu
     assert.ok(!JSON.stringify(commands).includes('?email'));
 }
 console.log('PASS: GA4 production destination, single page view, local exclusion and query/referrer sanitization. No network requests sent.');
+
+// Visit a service first, then submit the briefing on the home page in the same tab.
+const uiCode = fs.readFileSync(path.join(__dirname, '../scripts/site-ui.js'), 'utf8');
+const storage = new Map();
+const events = [];
+function visit(url, referrer, storageEnabled = true) {
+    const location = new URL(url);
+    const inputs = new Map();
+    const listeners = {};
+    const form = {
+        querySelector() { return null; },
+        appendChild(input) { inputs.set(input.name, input); },
+        prepend() {}
+    };
+    const document = {
+        referrer,
+        querySelector() { return { href: location.origin + location.pathname }; },
+        querySelectorAll(selector) { return selector.startsWith('form') ? [form] : []; },
+        createElement() { return { setAttribute(key, value) { this[key] = value; } }; },
+        addEventListener(type, handler) { listeners[type] = handler; }
+    };
+    const ctx = {
+        location, document, URL, URLSearchParams,
+        sessionStorage: storageEnabled ? storage : null,
+        UnionAnalytics: { track(name, params) { events.push({ name, params }); } }
+    };
+    ctx.window = ctx;
+    vm.runInNewContext(uiCode, ctx);
+    listeners.DOMContentLoaded();
+    return {
+        ui: ctx.UnionUI, inputs, click(href, dataset = {}) {
+            listeners.click({ target: { closest() { return { href, dataset, hostname: new URL(href).hostname }; } } });
+        }
+    };
+}
+storage.getItem = storage.get.bind(storage);
+storage.setItem = storage.set.bind(storage);
+visit('https://unionmind.solutions/servicos/convencoes-de-vendas.html?utm_source=linkedin&utm_campaign=private-name&email=a@example.org', '');
+const briefing = visit('https://unionmind.solutions/en/?service=convencoes-de-vendas&stage=planning', 'https://unionmind.solutions/servicos/convencoes-de-vendas.html');
+assert.equal(briefing.inputs.get('pagina_entrada').value, '/servicos/convencoes-de-vendas.html');
+assert.equal(briefing.inputs.get('utm_campaign').value, 'private-name');
+assert.equal(briefing.inputs.get('estagio_briefing').value, 'planning');
+assert.equal(briefing.inputs.get('servico').value, 'convencoes-de-vendas');
+briefing.ui.lead('config-form');
+briefing.ui.lead('labs-form');
+briefing.ui.lead('unknown');
+briefing.click('mailto:felipe@unionmind.solutions?subject=Fornecedor', { contactIntent: 'supplier' });
+briefing.click('https://wa.me/0000');
+briefing.click('https://unionmind.solutions/assets/downloads/guide.pdf', { download: 'convention-checklist' });
+briefing.click('https://unionmind.solutions/insights/');
+assert.deepEqual(events.map(x => x.name), ['generate_lead', 'supplier_click', 'whatsapp_click', 'checklist_download_click']);
+assert.equal(events[0].params.lead_source, 'linkedin');
+assert.ok(!/private-name|example.org|mailto:|wa\.me/.test(JSON.stringify(events)));
+const noStorage = visit('https://unionmind.solutions/?stage=other', '', false);
+assert.equal(noStorage.inputs.has('estagio_briefing'), false);
+assert.equal(noStorage.inputs.get('origem_visita').value, 'direct_or_unknown');
+console.log('PASS: landing survives navigation, valid briefing stage, distinct supplier/WhatsApp/PDF clicks, no personal or free-form campaign data in commercial GA4 events.');

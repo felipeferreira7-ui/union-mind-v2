@@ -1,6 +1,7 @@
 import os
 import re
 import html
+import json
 from pathlib import Path
 import urllib.parse
 from datetime import datetime
@@ -91,6 +92,13 @@ all_venues = venuesA + venuesB + venuesC + venuesD
 for template, venues in [(catA_HTML, venuesA), (catB_HTML, venuesB), (catC_HTML, venuesC), (catD_HTML, venuesD)]:
     for venue in venues:
         content = template
+        if venue['id'] == 'bourbon-atibaia-resort':
+            match = re.search(r'const localTranslations = (\{.*?\n\});', content, re.S)
+            translations = json.loads(match[1])
+            detail = json.loads((base / 'scripts_build/bourbon_atibaia.json').read_text(encoding='utf-8'))
+            for lang, entries in detail.items():
+                translations[lang].update(entries)
+            content = content[:match.start(1)] + json.dumps(translations, ensure_ascii=False, indent=4) + content[match.end(1):]
         values = {
             '[VENUE_NAME]': venue['name'], '[BAIRRO_NOME]': venue['name'],
             '[URL_SLUG]': venue['id'], '[VENUE_BAIRRO]': venue.get('bairro', ''),

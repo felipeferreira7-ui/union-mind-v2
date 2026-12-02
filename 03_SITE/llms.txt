@@ -2,10 +2,12 @@
 
 Agência boutique de eventos corporativos e live marketing em São Paulo. Criação, planejamento e produção com liderança próxima do briefing à entrega.
 
-Atualizado em 17/09/2026.
+Atualizado em 01/12/2026.
 
 ## Páginas públicas
 
+- [Convenções de vendas](https://unionmind.solutions/servicos/convencoes-de-vendas.html): decisões de conteúdo, palco e operação, critérios para comparar propostas e briefing.
+- [Produção de eventos corporativos](https://unionmind.solutions/servicos/eventos-corporativos.html): trabalho conjunto com a equipe da empresa.
 - [Serviços e projetos](https://unionmind.solutions/): convenções, encontros, experiências de marca, estandes e cenografia.
 - [Union Labs](https://unionmind.solutions/labs.html): tecnologia para convidados, credenciamento, interações e relatórios, definida conforme o escopo.
 - [Espaços e regiões](https://unionmind.solutions/espacos/): referências para planejamento. A lista não comprova projetos realizados em todos os espaços nem vínculo com seus operadores.
@@ -14,7 +16,7 @@ Atualizado em 17/09/2026.
 
 ## Contato
 
-- E-mail: felipe@unionmind.solutions
+- Contratação e apresentação de fornecedores: escolha a opção correspondente em https://unionmind.solutions/#configurador
 - WhatsApp: +55 11 94768-4604
 - LinkedIn: https://www.linkedin.com/company/unionmindsolutions
 

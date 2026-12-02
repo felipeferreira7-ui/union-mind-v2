@@ -1,8 +1,10 @@
 /* Shared language, lead context and accessible controls for PT/EN pages. */
 window.UnionUI = {
     track(event, parameters) {
-        if (window.UnionAnalytics) window.UnionAnalytics.track(event, parameters);
-        else { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event, ...parameters }); }
+        try {
+            if (window.UnionAnalytics) window.UnionAnalytics.track(event, parameters);
+            else { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event, ...parameters }); }
+        } catch (_) { /* An unavailable tracker must not turn an accepted submission into a retry. */ }
     },
     services: ['eventos-corporativos', 'convencoes-de-vendas', 'ativacoes-de-marca', 'estandes-e-cenografia'],
     serviceNames: {
@@ -23,12 +25,42 @@ window.UnionUI = {
         }
         return context;
     },
-    lead(formId) {
-        // Never include a person's name, email, company, message or query string.
+    stage() {
+        const value = new URLSearchParams(window.location.search).get('stage');
+        return ['brief', 'planning'].includes(value) ? value : '';
+    },
+    entry() {
+        // First observed landing in this tab. Only the private inbox receives campaign tags.
+        const key = 'union-entry-v1';
+        const knownSources = ['linkedin', 'google', 'bing', 'newsletter'];
+        const channels = [...knownSources, 'direct_or_unknown', 'tagged_campaign', 'referral'];
+        try {
+            const stored = JSON.parse(sessionStorage.getItem(key));
+            if (stored && typeof stored.page === 'string' && channels.includes(stored.channel)) return stored;
+        } catch (_) { /* Storage can be disabled. */ }
         const campaign = this.campaign();
-        this.track('generate_lead', { form_id: formId,
-            lead_source: campaign.utm_source || 'website_form',
-            campaign: campaign.utm_campaign || 'none',
+        let referrer;
+        try { referrer = new URL(document.referrer); } catch (_) { /* No referrer. */ }
+        const source = (campaign.utm_source || '').toLowerCase();
+        let channel = 'direct_or_unknown';
+        if (Object.keys(campaign).length) channel = knownSources.includes(source) ? source : 'tagged_campaign';
+        else if (referrer && referrer.origin !== location.origin) {
+            const hostname = referrer.hostname;
+            if (/(^|\.)linkedin\.com$/.test(hostname)) channel = 'linkedin';
+            else if (/(^|\.)google\.(com|com\.br)$/.test(hostname)) channel = 'google';
+            else if (/(^|\.)bing\.com$/.test(hostname)) channel = 'bing';
+            else channel = 'referral';
+        }
+        const canonical = document.querySelector('link[rel="canonical"]');
+        const page = canonical ? new URL(canonical.href).pathname : location.pathname;
+        const entry = { page, channel, campaign };
+        try { sessionStorage.setItem(key, JSON.stringify(entry)); } catch (_) { /* Optional attribution. */ }
+        return entry;
+    },
+    lead(formId) {
+        // Only an accepted event briefing uses the GA4 primary conversion.
+        if (formId !== 'config-form') return;
+        this.track('generate_lead', { form_id: formId, lead_source: this.entry().channel,
             service: this.service() || 'general', language: this.language() });
     },
     apply(lang, translations, metadata) {
@@ -63,6 +95,7 @@ window.UnionUI = {
                 else el.removeAttribute('aria-current');
                 const url = new URL(el.href);
                 if (this.service()) url.searchParams.set('service', this.service());
+                if (this.stage()) url.searchParams.set('stage', this.stage());
                 // Public venue context survives a language change on the contact page.
                 const venue = new URLSearchParams(window.location.search).get('venue');
                 if (venue && venue.length < 150) url.searchParams.set('venue', venue);
@@ -89,12 +122,17 @@ window.UnionUI = {
 
 document.addEventListener('DOMContentLoaded', () => {
     // Context is sent to the lead inbox; it does not change required form fields.
+    const entry = UnionUI.entry();
     document.querySelectorAll('form[action*="formspree.io"]').forEach(form => {
         const context = {
             servico: UnionUI.service() || 'geral',
             idioma: UnionUI.language(),
-            ...UnionUI.campaign()
+            pagina_entrada: entry.page,
+            pagina_formulario: location.pathname,
+            origem_visita: entry.channel,
+            ...entry.campaign
         };
+        if (UnionUI.stage()) context.estagio_briefing = UnionUI.stage();
         for (const [name, value] of Object.entries(context)) {
             let input = form.querySelector('input[name="' + name + '"]');
             if (!input) { input = document.createElement('input'); input.type = 'hidden'; input.name = name; form.appendChild(input); }
@@ -110,10 +148,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     document.addEventListener('click', event => {
-        const link = event.target.closest?.('a[href*="wa.me/"]');
+        const link = event.target.closest?.('a[href]');
         if (!link) return;
-        UnionUI.track('whatsapp_click', { language: UnionUI.language(),
-            service: UnionUI.service() || UnionUI.services.find(slug => window.location.pathname.endsWith('/' + slug + '.html')) || 'general' });
+        const parameters = { language: UnionUI.language() };
+        if (link.dataset.contactIntent === 'supplier') UnionUI.track('supplier_click', parameters);
+        else if (link.dataset.download === 'convention-checklist') UnionUI.track('checklist_download_click', parameters);
+        else if (link.hostname === 'wa.me') {
+            parameters.service = UnionUI.service() || UnionUI.services.find(slug => location.pathname.endsWith('/' + slug + '.html')) || 'general';
+            UnionUI.track('whatsapp_click', parameters);
+        }
     });
     document.querySelectorAll('.mobile-menu-btn').forEach(button => {
         const nav = document.querySelector('header nav');

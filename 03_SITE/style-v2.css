@@ -216,6 +216,16 @@ nav a.labs-link { color: var(--wine); font-weight: 600; }
 .lang-switcher a { text-decoration: none; }
 .union-service .service-hero { padding: 160px 0 80px; }
 .union-service .service-hero h1 { margin: 28px 0; max-width: 1000px; }
+.service-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.service-hero-grid .section-headline { font-size: clamp(2.8rem, 4.5vw, 4.8rem); }
+.service-photo { margin: 0; }
+.service-photo img { display: block; width: 100%; height: auto; }
+.service-photo figcaption { margin-top: .75rem; font-size: .95rem; color: var(--gray-text); }
+.service-case-link { display: inline-block; margin-top: 1rem; }
+.union-service #decision { scroll-margin-top: 6rem; }
+@media (max-width: 850px) {
+    .service-hero-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .service-lead { max-width: 760px; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.55; color: var(--gray-text); }
 .service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 32px; }
 .service-section { padding: 72px 0; border-top: 1px solid var(--cream-dark); }
@@ -848,52 +858,31 @@ nav a.labs-link { color: var(--wine); font-weight: 600; }
     }
 }
 
-/* Brand marks have different proportions and transparent margins in their source files. */
+/* Logos use trimmed artwork and retain their original proportions. */
 .union-home .logos-row {
     display: grid;
-    grid-template-columns: repeat(5, minmax(88px, 1fr));
     flex: 1;
-    gap: 1.25rem;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    justify-items: center;
     width: 100%;
 }
 .union-home .logo-item {
     width: 100%;
-    max-width: 118px;
-    height: 46px;
-    overflow: hidden;
+    height: 48px;
+    max-width: 112px;
 }
 .union-home .logo-item img {
-    width: auto;
+    width: 100%;
     height: auto;
-    max-width: 90%;
-    max-height: 30px;
+    max-width: 100%;
+    max-height: 32px;
 }
-.union-home .logo-item--diase img {
-    width: 220px;
-    max-width: none;
-    max-height: none;
+.union-home .logo-item[title="Natura"] img { width: auto; max-height: 40px; }
+@media (max-width: 900px) {
+    .union-home .logos-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.union-home .logo-item--comgas img {
-    width: 150px;
-    max-width: none;
-    max-height: none;
-}
-.union-home .logo-item--eqlibri img {
-    width: 80px;
-    max-width: none;
-    max-height: none;
-}
-.union-home .logo-item--toddy img {
-    width: 60px;
-    max-width: none;
-    max-height: none;
-}
-@media (max-width: 600px) {
-    .union-home .logos-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem 1.25rem;
-    }
-    .union-home .logo-item { max-width: none; }
+@media (max-width: 400px) {
+    .union-home .logos-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* =============================================
@@ -1438,6 +1427,11 @@ footer .footer-venues a, .footer-links-section strong { color: #c6cbd4; }
 .union-labs .labs-contact p { color: #c6cbd4 !important; }
 .union-labs .diferencial-list strong { font-size: 1rem; }
 .venue-page .venue-hero { background: #10151d; padding: 7rem 0 5rem !important; }
+.venue-page .venue-hero h1 .accent-blue { color: #a6c7ff; }
+.venue-client-strip img { width: 90px; object-fit: contain; }
+.venue-client-strip img[alt="Danone Nutricia"] { width: 105px; }
+.venue-client-strip img[alt="Natura"] { height: 36px !important; }
+.venue-details-grid p a { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
 .venue-page .venue-hero h1 { max-width: 900px; margin: 0 auto 1.5rem; }
 .venue-page .venue-hero .label-tag { color: #a6c7ff !important; justify-content: center; }
 .venue-page .venue-hero p { color: #d0d5df !important; }
@@ -1585,6 +1579,32 @@ footer .footer-venues a, .footer-links-section strong { color: #c6cbd4; }
         outline-offset: -7px;
     }
 }
+
+.union-home .sticky-mobile-cta[hidden] { display: none; }
+.union-home .contact-intent { border-bottom: 1px solid #ccd3dc; padding-bottom: 1.2rem; }
+.union-home .contact-intent h3 { color: #172334; font-size: 1.4rem; margin: 0 0 .4rem; }
+.union-home .contact-intent a { color: #174780; text-decoration: underline; text-underline-offset: .2em; }
+.union-home .form-step label { font-size: .92rem; letter-spacing: 0; text-transform: none; color: #273649; }
+.union-home .case-editorial {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: .6rem;
+    padding: clamp(1.2rem, 2vw, 2rem);
+    background: #182536;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+}
+.union-home .case-editorial strong {
+    font-family: var(--font-editorial);
+    font-weight: 400;
+    font-size: clamp(1.45rem, 2.6vw, 2.5rem);
+    line-height: 1.09;
+}
+.union-home .case-editorial .case-tag, .union-home .case-story-link { color: #aecaff; }
+.union-home .case-story-link { text-decoration: underline; text-underline-offset: .2em; }
+.union-home .footer-contact-links a { text-decoration: underline; text-underline-offset: .2em; }
 
 /* Checklist lead magnet */
 .lead-magnet-hero { background: #10151d; color: #fff; padding: 8rem 0 6rem; }

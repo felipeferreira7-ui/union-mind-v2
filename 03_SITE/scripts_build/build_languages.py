@@ -118,7 +118,7 @@ def build(source, path, paths, lang):
             (n.tag == 'noscript' and 'GTM-M2MTZZXD' in n.render()) or
             (n.tag == 'script' and n.attrs.get('src','').startswith('/scripts/analytics.js'))
         )]
-    head.children.append(Node('script', [('src','/scripts/analytics.js?v=20260917d'),('defer',None)]))
+    head.children.append(Node('script', [('src','/scripts/analytics.js?v=20261201'),('defer',None)]))
     head.children = [n for n in head.children if not (n.tag == 'link' and n.attrs.get('hreflang'))]
     for code, href in [('pt-BR', ORIGIN+path), ('en', ORIGIN+en_path), ('x-default', ORIGIN+path)]:
         head.children.append(Node('link', [('rel','alternate'),('hreflang',code),('href',href)]))
@@ -160,6 +160,8 @@ def build(source, path, paths, lang):
             n.content(t[key])
         if 'data-placeholder-'+lang in a: a['placeholder']=a['data-placeholder-'+lang]
         if 'data-alt-'+lang in a: a['alt']=a['data-alt-'+lang]
+        if n.tag == 'a' and a.get('href') == 'mailto:felipe@unionmind.solutions':
+            a['href'] = 'mailto:felipe@unionmind.solutions?subject=Projeto%20de%20evento%20-%20Union%20Mind'
         if n.tag == 'title': n.content(escape(meta['title']))
         if n.tag == 'form' and 'formspree.io' in a.get('action',''):
             if not any(c.tag=='input' and c.attrs.get('name')=='_gotcha' for c in n.children):
@@ -195,7 +197,7 @@ def build(source, path, paths, lang):
             if not u.netloc:
                 a[attr]=urlunsplit(('', '',target,query,resolved.fragment))
                 if target in ['/style-v2.css', '/scripts/site-ui.js']:
-                    a[attr]=target+'?v=20260917f'
+                    a[attr]=target+'?v=20261201'
         if a.get('id') in ['btn-pt','btn-en']:
             selected = a['id']=='btn-'+lang
             n.tag='a';a.pop('onclick',None);a.pop('type',None);a.pop('aria-pressed',None)

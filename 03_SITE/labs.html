@@ -60,7 +60,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect">
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;family=Space+Mono:wght@400;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
-<link href="/style-v2.css?v=20260917f" rel="stylesheet">
+<link href="/style-v2.css?v=20261201" rel="stylesheet">
 <style>
         /* ── Labs-specific overrides ── */
         .labs-hero {
@@ -355,7 +355,7 @@
             .labs-contact-inner { grid-template-columns: 1fr; gap: 3rem; }
         }
     </style>
-<script src="/scripts/analytics.js?v=20260917d" defer></script><link rel="alternate" hreflang="pt-BR" href="https://unionmind.solutions/labs.html"><link rel="alternate" hreflang="en" href="https://unionmind.solutions/en/labs.html"><link rel="alternate" hreflang="x-default" href="https://unionmind.solutions/labs.html"></head>
+<script src="/scripts/analytics.js?v=20261201" defer></script><link rel="alternate" hreflang="pt-BR" href="https://unionmind.solutions/labs.html"><link rel="alternate" hreflang="en" href="https://unionmind.solutions/en/labs.html"><link rel="alternate" hreflang="x-default" href="https://unionmind.solutions/labs.html"></head>
 <body class="union-labs">
 <!-- Google Tag Manager (noscript) -->
 
@@ -488,7 +488,7 @@
 </div>
 <div>
 <form action="https://formspree.io/f/xzdawggb" class="contact-form-v2" id="labs-form" method="POST">
-<input name="_subject" type="hidden" value="Novo Lead: UNION LABS">
+<input name="_subject" type="hidden" value="Consulta de tecnologia - Union Labs">
 <div class="field">
 <label data-i18n="labs-contact-label-1" for="labs-name">Nome *</label>
 <input name="name" placeholder="Seu nome completo" required="" type="text" id="labs-name" data-placeholder-pt="Seu nome completo" data-placeholder-en="Your full name" autocomplete="name">
@@ -581,7 +581,7 @@ document.getElementById('labs-form').addEventListener('submit', async function (
     try {
         const response = await fetch(this.action, { method: 'POST', body: new FormData(this), headers: { Accept: 'application/json' } });
         if (!response.ok) throw new Error('Request failed');
-        UnionUI.lead('labs-form');
+        UnionUI.track('labs_inquiry', { form_id: 'labs-form', language: UnionUI.language() });
         this.reset();
         span.textContent = english ? 'Request received' : 'Solicitação recebida';
         span.removeAttribute('data-i18n');
@@ -592,7 +592,7 @@ document.getElementById('labs-form').addEventListener('submit', async function (
     }
 });
 </script>
-<script src="/scripts/site-ui.js?v=20260917f"></script><script>
+<script src="/scripts/site-ui.js?v=20261201"></script><script>
 const translations = {
     "pt": {
         "labs-hero-tag": "UNION LABS · TECNOLOGIA PARA EVENTOS",

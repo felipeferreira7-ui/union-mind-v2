@@ -112,7 +112,7 @@
                 <button onclick="switchLanguage('pt')" id="btn-pt" class="active">PT</button>
                 <button onclick="switchLanguage('en')" id="btn-en">EN</button>
             </div>
-            <a href="/#configurador" class="btn-primary" data-i18n="nav-cta" onclick="document.querySelector('nav').classList.remove('active')">Vamos conversar →</a>
+            <a href="/?venue=[VENUE_WA]#configurador" class="btn-primary" data-i18n="nav-cta" onclick="document.querySelector('nav').classList.remove('active')">Vamos conversar →</a>
         </nav>
     </div>
 </header>
@@ -165,15 +165,14 @@
     </main>
 
         <!-- MINI LOGO STRIP -->
-        <section style="padding: 2.5rem 0; background: var(--cream); border-bottom: 1px solid var(--cream-dark);">
+        <section class="venue-client-strip" style="padding: 2.5rem 0; background: var(--cream); border-bottom: 1px solid var(--cream-dark);">
             <div class="container">
                 <div style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
-                    <span style="font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-light); white-space: nowrap; margin-right: 1rem;" data-i18n="detail-42">Marcas no nosso portfólio</span>
+                    <span style="font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-light); white-space: nowrap; margin-right: 1rem;" data-i18n="detail-42">Clientes da agência Union Mind</span>
                     <div style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
-                        <img src="../assets/logos/natura-clean.png" alt="Natura" style="height: 30px; opacity: 0.65; filter: grayscale(1);">
-                        <img src="../assets/logos/danone-nutricia.png" alt="Danone" style="height: 30px; opacity: 0.65; filter: grayscale(1);">
+                        <img src="../assets/logos/natura-clean-strip.webp" alt="Natura" style="height: 30px; opacity: 0.65; filter: grayscale(1);">
+                        <img src="../assets/logos/danone-nutricia-strip.webp" alt="Danone Nutricia" style="height: 30px; opacity: 0.65; filter: grayscale(1);">
                         <img src="../assets/logos/pepsico.svg" alt="PepsiCo" style="height: 30px; opacity: 0.65; filter: grayscale(1);">
-                        <img src="../assets/logos/toyota.svg" alt="Toyota" style="height: 30px; opacity: 0.65; filter: grayscale(1);">
                         <img src="../assets/logos/auren.svg" alt="Auren Energia" style="height: 30px; opacity: 0.65; filter: grayscale(1);">
                     </div>
                 </div>
@@ -185,7 +184,7 @@
             <div class="container">
                 <div style="margin-bottom: 3rem;">
                     <span style="font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue); display: block; margin-bottom: 0.8rem;" data-i18n="detail-52">— PROJETOS SELECIONADOS</span>
-                    <h2 style="font-size: 2rem; font-weight: 800; letter-spacing: -0.02em;" data-i18n="detail-53">Marcas que já confiaram em nós</h2>
+                    <h2 style="font-size: 2rem; font-weight: 800; letter-spacing: -0.02em;" data-i18n="detail-53">Projetos do portfólio da Union</h2>
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;" class="venue-cases-grid">
                     <div style="position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 4/3;">
@@ -294,9 +293,9 @@ const localTranslations = {
         "detail-35": "Converse com a liderança do projeto para alinhar escopo, investimento e prazo da proposta.",
         "detail-36": "Converse sobre seu evento →",
         "detail-38": "A Union Mind é uma agência de live marketing independente. Não possuímos vínculo comercial direto ou exclusividade com a administração do [VENUE_NAME], atuando como agência contratada por marcas expositoras.",
-        "detail-42": "Marcas no nosso portfólio",
+        "detail-42": "Clientes da agência Union Mind",
         "detail-52": "— PROJETOS SELECIONADOS",
-        "detail-53": "Marcas que já confiaram em nós",
+        "detail-53": "Projetos do portfólio da Union",
         "detail-58": "Convenção Internacional",
         "detail-60": "Convenção internacional · Natura",
         "detail-64": "Convenção de Vendas",
@@ -350,9 +349,9 @@ const localTranslations = {
         "detail-35": "Talk to your project lead to align the scope, budget and proposal timeline.",
         "detail-36": "Let’s plan your event →",
         "detail-38": "Union Mind is an independent event production agency. We are not affiliated with the management of [VENUE_NAME] and are hired directly by client brands.",
-        "detail-42": "Brands in our portfolio",
+        "detail-42": "Union Mind agency clients",
         "detail-52": "— SELECTED PROJECTS",
-        "detail-53": "Brands we have worked with",
+        "detail-53": "Selected projects from the Union portfolio",
         "detail-58": "International Convention",
         "detail-60": "International convention · Natura",
         "detail-64": "Sales Convention",

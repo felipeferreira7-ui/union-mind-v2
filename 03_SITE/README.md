@@ -1,12 +1,12 @@
 # Union Mind — manual do site
 
-Atualizado em 11/10/2026. Site estático publicado no GitHub Pages em [unionmind.solutions](https://unionmind.solutions/). A fonte de verdade é esta pasta; o repositório público contém somente `03_SITE` e o workflow de publicação.
+Atualizado em 01/12/2026. Site estático publicado no GitHub Pages em [unionmind.solutions](https://unionmind.solutions/). A fonte de verdade é esta pasta; o repositório público contém somente `03_SITE` e o workflow de publicação.
 
 ## Estado publicado
 
 - 124 páginas públicas: português e inglês em URLs próprias, incluindo serviços, insights, espaços, dois cases anônimos e a página de captura.
 - Captação: `/checklist-convencao.html` entrega o PDF `assets/downloads/checklist-convencao-corporativa-union-mind.pdf` após formulário aceito pelo Formspree `xzdawggb`.
-- GA4 `G-WPW7PV9W54`: `generate_lead` só é enviado após aceite do Formspree e está marcado como evento principal. `whatsapp_click` mede somente a intenção de abrir conversa.
+- GA4 `G-WPW7PV9W54` registra `generate_lead` exclusivamente após o Formspree aceitar o briefing de evento. O checklist usa `checklist_request` e `checklist_download_click`. O Labs usa `labs_inquiry`. Os cliques de fornecedor e WhatsApp usam `supplier_click` e `whatsapp_click`. Reuniões e propostas são acompanhadas pela equipe comercial.
 - O último teste real autorizado chegou ao Formspree e ao Outlook. As validações posteriores usam rede simulada; não repetir envio técnico sem necessidade.
 - A auditoria final de 18/09 confirmou 124/124 URLs publicadas com HTTP 200, título, descrição e canônico corretos. A página de captura foi conferida visualmente em produção com rótulos, placeholders e contraste legíveis.
 
@@ -18,6 +18,7 @@ SEO técnico, GEO e medição estão implementados. Isso não garante indexaçã
 - `labs.html`, `insights/*.html` e `servicos/*.html`: fontes em português com dicionários PT/EN. Não editar a cópia em `en/` diretamente.
 - `checklist-convencao.html` e os dois cases de convenção possuem versão inglesa revisada manualmente em `en/`; preservar a equivalência das duas páginas ao editar.
 - `templates/template_*.html`: fontes das páginas de espaços. Gerar novamente depois de qualquer alteração nelas.
+- O conteúdo específico de visita técnica do Bourbon Atibaia fica em `scripts_build/bourbon_atibaia.json` e sobrepõe os parágrafos correspondentes do modelo nos dois idiomas.
 - As páginas de espaços ligam cada tipo de busca ao serviço correspondente. O modelo de feiras apresenta a operação própria de cenografia da Union; não tratar “Union Ceno & Design” como marca ou pessoa jurídica existente sem decisão formal.
 - A home e os modelos `template_expo.html` e `template_resort.html` usam aberturas focadas nas pessoas e no papel concreto da Union. As páginas de espaços informam no topo que a agência é independente do local. Regerar as páginas e os pares EN após qualquer mudança de texto.
 - `scripts_build/space_directory.html`: fonte do diretório de espaços.
