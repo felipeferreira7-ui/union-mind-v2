@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 660" width="900" height="660">
+  <defs>
+    <g id="chair" fill="#0a3ea8" stroke="#a3ceff" stroke-width="2.5">
+      <rect x="-17" y="-17" width="34" height="34" rx="8"/>
+      <path d="M-20 4V-11Q-20-21-11-21H11Q20-21 20-11V4" fill="none"/>
+    </g>
+    <g id="plant" stroke="#b7ddff" stroke-width="2" fill="#0a3ea8">
+      <circle r="22"/><path d="M0 0Q-4-31-20-30Q-29-9 0 0Q-35-10-34 5Q-27 18 0 0Q-26 19-10 31Q2 35 0 0Q7 35 22 24Q30 11 0 0Q31 10 33-8Q23-20 0 0Q25-23 12-33Q-3-32 0 0Z"/>
+    </g>
+  </defs>
+  <rect width="900" height="660" fill="#073da3"/>
+  <path d="M0 0V660M25 0V660M50 0V660M75 0V660M100 0V660M125 0V660M150 0V660M175 0V660M200 0V660M225 0V660M250 0V660M275 0V660M300 0V660M325 0V660M350 0V660M375 0V660M400 0V660M425 0V660M450 0V660M475 0V660M500 0V660M525 0V660M550 0V660M575 0V660M600 0V660M625 0V660M650 0V660M675 0V660M700 0V660M725 0V660M750 0V660M775 0V660M800 0V660M825 0V660M850 0V660M875 0V660M0 0H900M0 25H900M0 50H900M0 75H900M0 100H900M0 125H900M0 150H900M0 175H900M0 200H900M0 225H900M0 250H900M0 275H900M0 300H900M0 325H900M0 350H900M0 375H900M0 400H900M0 425H900M0 450H900M0 475H900M0 500H900M0 525H900M0 550H900M0 575H900M0 600H900M0 625H900M0 650H900" stroke="#1d51b3" fill="none"/>
+  <path d="M85 529V89H815V529Z" stroke="#bedbff" fill="#0c49ae" stroke-width="1.8" stroke-dasharray="7 8"/>
+  <g fill="none" stroke="#84b7ff" stroke-width="2">
+    <path d="M85 74V35M815 74V35M66 54H835M76 63L94 45M806 63L824 45M70 89H28M70 529H28M48 72V546M39 98L57 80M39 538L57 520"/>
+    <path d="M65 600H835M65 615H835"/>
+  </g>
+  <path d="M85 310V89H815V288H747M476 89V288H630" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="square"/>
+  <path d="M630 278V298M745 278V298" stroke="#d6eaff" stroke-width="2" fill="none"/>
+  <g fill="#3165bd" stroke="#d4e7ff" stroke-width="3">
+    <rect x="109" y="114" width="59" height="172"/><rect x="109" y="114" width="59" height="55"/><rect x="109" y="232" width="59" height="54"/>
+    <rect x="224" y="113" width="187" height="18"/>
+    <rect x="213" y="205" width="205" height="91" rx="45"/>
+    <rect x="107" y="451" width="180" height="50" rx="7"/>
+    <rect x="551" y="158" width="67" height="71" rx="16"/>
+    <rect x="714" y="158" width="67" height="71" rx="16"/>
+  </g>
+  <g stroke="#bbdeff" stroke-width="2" fill="none">
+    <path d="M224 122H411M277 205V296M355 205V296M121 492H272"/>
+    <circle cx="244" cy="250" r="15"/><circle cx="386" cy="250" r="15"/>
+  </g>
+  <use xlink:href="#chair" transform="translate(584 133)"/>
+  <use xlink:href="#chair" transform="translate(584 253) rotate(180)"/>
+  <use xlink:href="#chair" transform="translate(748 133)"/>
+  <use xlink:href="#chair" transform="translate(748 253) rotate(180)"/>
+  <use xlink:href="#chair" transform="translate(152 421)"/>
+  <use xlink:href="#chair" transform="translate(240 421)"/>
+  <use xlink:href="#plant" transform="translate(770 456)"/>
+  <use xlink:href="#plant" transform="translate(701 484) scale(.8)"/>
+  <use xlink:href="#plant" transform="translate(522 241) scale(.72)"/>
+  <path d="M202 580V527M873 397H635Q572 397 572 454V580M483 580V427Q483 370 426 370H358Q315 370 315 325M664 397V316" stroke="#d7e9ff" fill="none" stroke-width="4" stroke-dasharray="9 8"/>
+  <path d="M188 541L202 524L216 541M301 340L315 323L329 340M650 331L664 314L678 331M558 563L572 580L586 563" stroke="#fff" fill="none" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#fff"><circle cx="197" cy="476" r="33"/><circle cx="316" cy="250" r="33"/><circle cx="666" cy="194" r="33"/></g>
+  <g fill="#083797" font-size="38" font-family="Helvetica,Arial,sans-serif" font-weight="bold" text-anchor="middle">
+    <text x="197" y="489">1</text><text x="316" y="263">2</text><text x="666" y="207">3</text>
+  </g>
+</svg>

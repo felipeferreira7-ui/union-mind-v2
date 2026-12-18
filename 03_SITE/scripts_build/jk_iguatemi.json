@@ -1,0 +1,42 @@
+{
+    "metadata": {
+        "pt": {
+            "title": "Produção de eventos corporativos no JK Iguatemi | Union Mind",
+            "description": "Como escolher entre os espaços do JK Iguatemi para seu evento em São Paulo? Veja o que validar na visita e planeje a produção com a Union Mind."
+        },
+        "en": {
+            "title": "Corporate event production at JK Iguatemi, São Paulo | Union Mind",
+            "description": "Planning an event at JK Iguatemi in São Paulo? Compare venues, review guest access and check setup times with Union Mind, your local production agency."
+        }
+    },
+    "pt": {
+        "tmpl-urbano-h1": "Produção de eventos corporativos <span class=\"accent-blue\">no JK Iguatemi</span>",
+        "tmpl-urbano-p1": "Um lançamento para a imprensa e uma apresentação para a equipe comercial pedem salas diferentes. A Union ajuda sua marca a escolher o espaço, desenhar o encontro e produzir o evento em São Paulo.",
+        "tmpl-urbano-h2": "Qual espaço do JK faz sentido para seu projeto?",
+        "detail-25": "O <a href=\"https://www.iguatemi.com.br/institucional/oportunidade-de-negocios\">Iguatemi apresenta</a> o Espaço de Eventos JK Iguatemi, o Cubo JK e o Apartamento JK. Peça a planta de cada opção disponível para a data.",
+        "detail-26": "Se a ideia é demonstrar um produto, desenhe na planta onde as pessoas vão assistir, testar e conversar com a equipe. Confira quantas cabem depois de reservar espaço para a demonstração, a técnica e a circulação.",
+        "tmpl-resort-h3-1": "Por onde cada convidado chega?",
+        "detail-29": "Faça o percurso a partir do desembarque e do estacionamento até a recepção. Confirme o acesso disponível no horário do convite e onde é permitido sinalizar o caminho.",
+        "tmpl-bairro-h3-2": "Há tempo para ensaiar?",
+        "detail-31": "Confirme com a administração os horários de carga, montagem e desmontagem. Trabalhe de trás para frente, reservando tempo para testar o produto e ensaiar antes de receber o público.",
+        "detail-34": "Já tem uma data para o JK?",
+        "detail-35": "Conte o que vai acontecer e quantas pessoas espera receber. Se já escolheu um dos espaços, diga qual.",
+        "detail-81": "A Union faz a reserva do JK Iguatemi?",
+        "detail-82": "A Union atua na criação e na produção do evento. Podemos consultar a disponibilidade dentro do projeto. A confirmação da reserva cabe à administração do espaço."
+    },
+    "en": {
+        "tmpl-urbano-h1": "Corporate event production <span class=\"accent-blue\">at JK Iguatemi</span>",
+        "tmpl-urbano-p1": "A press launch and a sales presentation need different rooms. Union helps you choose a venue, design the experience and produce your event in São Paulo.",
+        "tmpl-urbano-h2": "Which JK venue fits your event?",
+        "detail-25": "<a href=\"https://www.iguatemi.com.br/institucional/oportunidade-de-negocios\">Iguatemi lists</a> Espaço de Eventos JK Iguatemi, Cubo JK and Apartamento JK. Ask for floor plans for each venue available on your date.",
+        "detail-26": "For a product demo, map where people can watch, try the product and talk to your team. Check how many guests will fit once you allow room for the demo, equipment and circulation.",
+        "tmpl-resort-h3-1": "How will guests find the room?",
+        "detail-29": "Walk the routes from the drop-off point and car park to reception. Check which entrances are open when guests arrive and where you can place signs.",
+        "tmpl-bairro-h3-2": "Is there time for a rehearsal?",
+        "detail-31": "Confirm load-in, setup and dismantling times with venue management. Work back from doors open to allow time for product testing and a rehearsal.",
+        "detail-34": "Have a date in mind for JK?",
+        "detail-35": "Tell us about your event and the expected attendance. If you have a particular space in mind, let us know.",
+        "detail-81": "Can Union book JK Iguatemi for us?",
+        "detail-82": "We design and produce your event. We can check availability as part of the project. Venue management confirms bookings."
+    }
+}

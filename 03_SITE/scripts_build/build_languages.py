@@ -7,7 +7,7 @@ Run after generate_seo.py, then run check_site.py before preparing publication.
 from html.parser import HTMLParser
 from html import escape, unescape
 from pathlib import Path
-from urllib.parse import urlsplit, urlunsplit, urljoin
+from urllib.parse import urlsplit, urlunsplit, urljoin, parse_qs, urlencode
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -100,6 +100,74 @@ def metadata(source, translations):
     raise ValueError('Missing page metadata')
 
 
+# Ensure contact language and asset sizing also work without JavaScript.
+IMAGE_SIZES = {
+    'union-mind-144.png': (143,144), 'case-auren-new.jpg': (1400,933),
+    'case-natura-new.jpg': (1400,935), 'case-danone.jpg': (1400,693),
+    'case-diase-960.jpg': (960,639), 'case-comgas-960.jpg': (960,640),
+    'pepsico.svg': (110,30), 'auren.svg': (112,25),
+    'natura-clean-strip.webp': (131,100), 'danone-nutricia-strip.webp': (252,73),
+}
+def shared(tree, path, lang):
+    en = lang == 'en'
+    target = next((n.attrs['href'] for n in tree.walk() if n.tag=='a' and
+                   'venue=' in n.attrs.get('href','') and '#configurador' in n.attrs['href']), '/#configurador')
+    venue = parse_qs(urlsplit(target).query).get('venue',[''])[0]
+    head = next(n for n in tree.walk() if n.tag=='head')
+    artwork = Path('assets/social') / (Path(path).stem + '-' + lang + '.png')
+    if (ROOT / artwork).is_file():
+        replacements = {'og:image': ORIGIN+'/'+str(artwork), 'twitter:image': ORIGIN+'/'+str(artwork),
+                        'og:image:width':'1200', 'og:image:height':'630'}
+        for m in head.children:
+            key = m.attrs.get('property') or m.attrs.get('name')
+            if m.tag=='meta' and key in replacements: m.attrs['content'] = replacements[key]
+    if path in MANUAL_ENGLISH:
+        article = path.startswith('/insights/')
+        head.children = [n for n in head.children if 'data-union-schema' not in n.attrs]
+        if not any(n.attrs.get('type')=='application/ld+json' for n in head.children):
+            meta = {n.attrs.get('property') or n.attrs.get('name'):n.attrs.get('content') for n in head.children if n.tag=='meta'}
+            schema = {'@context':'https://schema.org','@type':'Article' if article else 'WebPage',
+                      'inLanguage':'en' if en else 'pt-BR', 'url': ORIGIN+('/en' if en else '')+path,
+                      'description':meta['description'], 'image':meta['og:image'],
+                      'publisher':{'@type':'Organization','name':'Union Mind','url':ORIGIN+'/'}}
+            title = next(plain(n.render()) for n in head.children if n.tag=='title')
+            schema['headline' if article else 'name'] = title.split(' | ')[0]
+            block = Node('script', [('type','application/ld+json'),('data-union-schema','')])
+            block.content(json.dumps(schema, ensure_ascii=False))
+            head.children.append(block)
+    for n in tree.walk():
+        a = n.attrs
+        href = a.get('href','')
+        if n.tag=='a' and (href.startswith('mailto:') or 'data-project-link' in a):
+            a.clear()
+            a.update({'href': target, 'class':'project-contact', 'data-project-link':''})
+            n.content('Discuss my event' if en else 'Conversar sobre meu evento')
+        if n.tag=='a' and href.startswith('https://wa.me/') and en:
+            msg = ('Hello Union Mind, we are planning an event at ' + venue + '. Can we discuss production?'
+                   if venue else a.get('data-wa-en') or 'Hello Union Mind, I would like to discuss an event in Brazil.')
+            a['href'] = href.split('?')[0] + '?' + urlencode({'text':msg})
+        if n.tag=='img':
+            src = a.get('src','')
+            src = src.replace('logo-principal.png','union-mind-144.png')
+            for label in ['diase','comgas']:
+                src = src.replace('case-'+label+'.jpg','case-'+label+'-960.jpg')
+            a['src'] = src
+            name = Path(src).name
+            if name in IMAGE_SIZES:
+                a['width'],a['height'] = map(str,IMAGE_SIZES[name])
+            if name in ('case-diase-960.jpg','case-comgas-960.jpg'):
+                a['srcset'] = src.replace('-960','-560')+' 560w, '+src+' 960w'
+                a['sizes'] = '(max-width: 700px) 96vw, (max-width: 1050px) 48vw, 520px'
+        if n.tag in ('script','link'):
+            key = 'src' if n.tag=='script' else 'href'
+            base = a.get(key,'').split('?')[0]
+            if base in ['/style-v2.css','/scripts/site-ui.js']:
+                a[key] = base + '?v=20261217'
+        if n.tag=='script' and not a.get('src') and 'www.clarity.ms/tag/' in n.render():
+            guard = "if (['unionmind.solutions','www.unionmind.solutions'].includes(location.hostname))"
+            raw = ''.join(c.render() for c in n.children)
+            if guard not in raw: n.content(guard + ' {' + raw + '}')
+
 def build(source, path, paths, lang):
     dictionary = re.search(r'const (?:translations|localTranslations) = (\{.*?\n\});', source, re.S)
     if not dictionary: raise ValueError('Missing dictionaries: ' + path)
@@ -110,6 +178,7 @@ def build(source, path, paths, lang):
     canonical = ORIGIN + (en_path if lang == 'en' else path)
     tree = Tree(source).root
     head = next(n for n in tree.walk() if n.tag == 'head')
+    shared(tree, path, lang)
     # Replace the unverified legacy GTM container with the verified GA4 destination.
     # Do not load two owners of page_view/lead events. Clarity is kept unchanged.
     for parent in list(tree.walk()):
@@ -160,8 +229,6 @@ def build(source, path, paths, lang):
             n.content(t[key])
         if 'data-placeholder-'+lang in a: a['placeholder']=a['data-placeholder-'+lang]
         if 'data-alt-'+lang in a: a['alt']=a['data-alt-'+lang]
-        if n.tag == 'a' and a.get('href') == 'mailto:felipe@unionmind.solutions':
-            a['href'] = 'mailto:felipe@unionmind.solutions?subject=Projeto%20de%20evento%20-%20Union%20Mind'
         if n.tag == 'title': n.content(escape(meta['title']))
         if n.tag == 'form' and 'formspree.io' in a.get('action',''):
             if not any(c.tag=='input' and c.attrs.get('name')=='_gotcha' for c in n.children):
@@ -197,7 +264,7 @@ def build(source, path, paths, lang):
             if not u.netloc:
                 a[attr]=urlunsplit(('', '',target,query,resolved.fragment))
                 if target in ['/style-v2.css', '/scripts/site-ui.js']:
-                    a[attr]=target+'?v=20261201'
+                    a[attr]=target+'?v=20261217'
         if a.get('id') in ['btn-pt','btn-en']:
             selected = a['id']=='btn-'+lang
             n.tag='a';a.pop('onclick',None);a.pop('type',None);a.pop('aria-pressed',None)
@@ -217,6 +284,14 @@ def main():
     paths = list(dict.fromkeys(paths))
     for path in paths:
         if path in MANUAL_ENGLISH:
+            for lang in ('pt','en'):
+                page = ROOT/route(('/en' if lang=='en' else '')+path).lstrip('/')
+                tree = Tree(page.read_text(encoding='utf-8')).root
+                shared(tree,path,lang)
+                for node in tree.walk():
+                    if 'data-project-link' in node.attrs and lang=='en':
+                        node.attrs['href']='/en/#configurador'
+                page.write_text(tree.render(),encoding='utf-8')
             continue
         p=ROOT/route(path).lstrip('/')
         source=p.read_text(encoding='utf-8')

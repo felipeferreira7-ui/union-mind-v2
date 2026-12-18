@@ -6,10 +6,10 @@ window.UnionUI = {
             else { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event, ...parameters }); }
         } catch (_) { /* An unavailable tracker must not turn an accepted submission into a retry. */ }
     },
-    services: ['eventos-corporativos', 'convencoes-de-vendas', 'ativacoes-de-marca', 'estandes-e-cenografia'],
+    services: ['eventos-corporativos', 'convencoes-de-vendas', 'ativacoes-de-marca', 'estandes-e-cenografia', 'encontros-de-lideranca', 'summits'],
     serviceNames: {
-        pt: ['eventos corporativos', 'convenções de vendas', 'ativações de marca', 'estandes e cenografia'],
-        en: ['corporate events', 'sales conventions', 'brand activations', 'exhibition booths and scenography']
+        pt: ['eventos corporativos', 'convenções de vendas', 'ativações de marca', 'estandes e cenografia', 'encontros de liderança', 'summits'],
+        en: ['corporate events', 'sales conventions', 'brand activations', 'exhibition booths and scenography', 'leadership meetings', 'summits']
     },
     service() {
         const value = new URLSearchParams(window.location.search).get('service');
@@ -61,7 +61,7 @@ window.UnionUI = {
         // Only an accepted event briefing uses the GA4 primary conversion.
         if (formId !== 'config-form') return;
         this.track('generate_lead', { form_id: formId, lead_source: this.entry().channel,
-            service: this.service() || 'general', language: this.language() });
+            stage: this.stage() || 'unspecified', service: this.service() || 'general', language: this.language() });
     },
     apply(lang, translations, metadata) {
         if (!translations[lang]) return;
@@ -110,10 +110,14 @@ window.UnionUI = {
         document.querySelectorAll('a[href*="wa.me/"]').forEach(el => {
             if (!el.dataset.hrefPt) el.dataset.hrefPt = el.href;
             const url = new URL(el.dataset.hrefPt);
-            if (lang === 'en') url.searchParams.set('text', el.dataset.waEn || 'Hello, I would like to discuss an event with Union Mind.');
+            const venue = new URLSearchParams(window.location.search).get('venue');
             if (this.service()) {
                 const name = this.serviceNames[lang][this.services.indexOf(this.service())];
                 url.searchParams.set('text', lang === 'en' ? 'Hello, I would like to discuss ' + name + ' with Union.' : 'Olá, quero conversar sobre ' + name + ' com a Union.');
+            }
+            if (venue && venue.length < 150 && document.getElementById('event_name')) {
+                const place = document.getElementById('event_name').value;
+                if (!place || place === venue) url.searchParams.set('text', url.searchParams.get('text') + (lang === 'en' ? ' Location: ' : ' Local: ') + venue);
             }
             el.href = url.href;
         });
@@ -132,6 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
             origem_visita: entry.channel,
             ...entry.campaign
         };
+        if (form.id === 'config-form') context.tipo_solicitacao = 'briefing_para_avaliar';
         if (UnionUI.stage()) context.estagio_briefing = UnionUI.stage();
         for (const [name, value] of Object.entries(context)) {
             let input = form.querySelector('input[name="' + name + '"]');
@@ -151,7 +156,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const link = event.target.closest?.('a[href]');
         if (!link) return;
         const parameters = { language: UnionUI.language() };
-        if (link.dataset.contactIntent === 'supplier') UnionUI.track('supplier_click', parameters);
+        if (link.href.includes('#configurador')) {
+            const p = new URL(link.href, location.href).searchParams;
+            UnionUI.track('briefing_click', { ...parameters, service: UnionUI.services.includes(p.get('service')) ? p.get('service') : 'general', stage: ['brief','planning'].includes(p.get('stage')) ? p.get('stage') : 'unspecified' });
+        }
+        else if (link.dataset.film) UnionUI.track('case_video_click', { ...parameters, project: link.dataset.film });
         else if (link.dataset.download === 'convention-checklist') UnionUI.track('checklist_download_click', parameters);
         else if (link.hostname === 'wa.me') {
             parameters.service = UnionUI.service() || UnionUI.services.find(slug => location.pathname.endsWith('/' + slug + '.html')) || 'general';

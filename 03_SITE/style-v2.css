@@ -1635,3 +1635,113 @@ footer .footer-venues a, .footer-links-section strong { color: #c6cbd4; }
 .lead-magnet-columns h2 { font-size: 1.45rem; letter-spacing: -.035em; margin: .7rem 0; }
 .lead-magnet-columns p { color: var(--gray); line-height: 1.5; margin: 0; }
 @media (max-width: 820px) { .lead-magnet-hero { padding: 6.2rem 0 4.3rem; } .lead-magnet-grid { grid-template-columns: 1fr; gap: 3rem; } .lead-magnet-card { padding: 1.55rem; } .lead-magnet-columns { grid-template-columns: 1fr; gap: 2.4rem; } }
+
+/* Opening gallery • manual navigation keeps attention on the brief. */
+.union-home .union-opening {
+    isolation:isolate; background:#08091b; padding:0;
+}
+.union-home .union-opening .hero-inner {
+    position:static; display:flex; align-items:flex-start;
+    min-height:clamp(540px, 72svh, 780px); padding:clamp(4rem,7vw,7rem) 0;
+}
+.union-opening .hero-left { position:relative; z-index:2; max-width:60%; }
+.union-opening .hero-project { position:absolute; inset:0 0 0 auto; width:75%; border-radius:0; background:#08091b; }
+.union-opening .hero-project img { width:100%; height:100%; object-position:50% 58%; object-fit:cover; }
+.union-opening .hero-project::after {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(90deg,#08091b 0%,rgba(8,9,27,.88) 12%,rgba(8,9,27,.45) 39%,transparent 70%),
+               linear-gradient(0deg,rgba(5,6,17,.82),transparent 36%);
+}
+.union-home .union-opening .hero-headline { font-size:clamp(2.5rem,5vw,5.25rem); line-height:1.04; letter-spacing:-.043em; }
+.union-home .union-opening .accent-blue { display:block; font-size:1.04em; color:#bad2ff; letter-spacing:-.025em; }
+.union-opening .hero-tag { margin-bottom:1.7rem; }
+.union-home .union-opening .hero-subtext { color:#eceefa; max-width:43ch; line-height:1.55; text-wrap:pretty; font-size:clamp(1.06rem,1.33vw,1.24rem); }
+.union-opening .hero-project figcaption {
+    z-index:1; display:flex; justify-content:flex-end; gap:1.4rem; align-items:center;
+    padding:0 max(2rem,calc((100vw - 1136px)/2)) 2rem 0; background:none;
+}
+.union-opening .project-count { color:#c3d0ef; font: .72rem var(--font-mono); letter-spacing:.04em; margin-right:1rem; }
+.union-opening .project-name { font-weight:500; font-size:.93rem; }
+.project-controls:not([hidden]) { display:flex; gap:.55rem; }
+.project-controls button {
+    cursor:pointer; border:1px solid #ffffff85; background:#0a0b2040; color:white; width:44px; height:44px;
+    border-radius:50%; font:1.35rem/1 Arial,sans-serif;
+}
+.project-controls button:hover,.project-controls button:focus-visible { background:white; color:#121825; }
+.union-opening .hero-actions .btn-ghost { border-color:#ffffff69 !important; }
+.union-opening .hero-actions .btn-ghost:hover { background:#ffffff1f; }
+.union-home .logo-strip { padding:1.95rem 0; }
+.union-home .logo-strip-label { color:#535b67; white-space:normal; max-width:15rem; }
+.union-home .expertise-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.8rem 2rem; }
+.union-home .expertise-item, .union-home .expertise-item + .expertise-item {
+    display:flex; flex-direction:column; border-right:0; border-top:1px solid #bac3d1; padding:1.5rem 0 0;
+}
+.union-home .expertise-item p { flex:1; }
+.union-home .case-card .case-overlay { background:linear-gradient(transparent,rgba(5,8,20,.89) 75%); }
+.union-home .case-meta { font-size:.95rem; line-height:1.4; }
+.union-home .case-card { min-height:245px; }
+.union-home .case-editorial { cursor:pointer; }
+.union-home .case-editorial:hover { background:#142a58; }
+.union-service .service-hero { padding:clamp(3rem,6vw,6rem) 0; }
+.format-pair { display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-top:2rem; }
+.format-pair article { border-top:2px solid var(--blue); padding-top:1.3rem; }
+.format-pair h3 { font-size:1.45rem; }
+.format-pair p { margin:.6rem 0 1rem; }
+.venue-page .venue-hero-actions .btn-primary { background:#bcd5ff; border-color:#bcd5ff; color:#0d2039; }
+.venue-page .venue-hero-actions .btn-primary:hover { background:#fff; border-color:#fff; }
+.venue-page .venue-hero .label-tag:before { display:none; }
+.union-home .config-form { background:white; border-radius:4px; border-color:#d7dce3; gap:1rem; }
+.union-home .config-left h2 em { font-family:var(--font-editorial); font-weight:400; font-style:italic; font-size:1.12em; }
+.union-home .config-left p { font-size:1.1rem; max-width:46ch; }
+.union-home .config-reassurance { font-size:.96rem; max-width:47ch; }
+.union-home .config-form label { font-weight:600; }
+.union-home .form-step :is(input,textarea) { background:#fafbfc; border:1px solid #bbc6d2; font-size:1rem; max-width:100%; min-width:0; color:#182130; }
+.union-home .form-step :is(input,textarea)::placeholder { color:#616b79; opacity:1; }
+.optional-fields summary { cursor:pointer; color:#17498f; font-weight:600; padding:.55rem 0; }
+.optional-fields .form-step { margin:.75rem 0; }
+#brief-status { padding:1rem; color:#152943; border-left:3px solid var(--blue); background:#f0f5ff; }
+#brief-status.brief-error { color:#802414; border-color:#bd4122; background:#fff1ef; }
+.union-home .config-form .btn-submit { background:var(--blue); color:white; }
+.union-home .config-form .btn-submit:disabled { background:#424e63; }
+.union-home .btn-whatsapp { background:white; color:#115a42; border:1px solid #b1cbc3; min-height:46px; }
+.union-home .btn-whatsapp svg { fill:currentColor; }
+footer .project-contact { color:#c5dafa!important; text-decoration:underline; text-underline-offset:.24em; }
+[id] { scroll-margin-top:5.5rem; }
+@media(max-width:1000px) {
+    .union-home .expertise-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .union-opening .hero-left { max-width:68%; }
+    .union-home .union-opening .hero-inner { padding:3.8rem 0 6.6rem; }
+    .union-home .hero-actions a { font-size:.96rem; padding:1rem 1.3rem; }
+}
+@media(max-width:760px) {
+    .union-home .union-opening .hero-inner { min-height:auto; padding:2.7rem 0 clamp(250px,60vw,360px); }
+    .union-opening .hero-left { max-width:none; width:100%; }
+    .union-home .union-opening .hero-headline { font-size:clamp(1.85rem,8.3vw,3.6rem); line-height:1.09; margin-bottom:1rem; }
+    .union-home .union-opening .accent-blue { font-size:1.12em; }
+    .union-opening .hero-tag { margin-bottom:1rem; }
+    .union-home .union-opening .hero-subtext { font-size:1.02rem; margin:1rem 0 1.35rem; }
+    .union-home .union-opening .hero-actions { display:flex; flex-direction:row; gap:.5rem; align-items:center; }
+    .union-home .union-opening .hero-actions a { width:auto; min-height:46px; padding:.85rem .85rem; font-size:.89rem; }
+    .union-home .union-opening .btn-ghost { border:0; padding-inline:0; }
+    .union-opening .hero-project { inset:auto 0 0; width:100%; height:clamp(287px,66vw,410px); }
+    .union-opening .hero-project::after { background:linear-gradient(180deg,#08091b,transparent 38%,transparent 62%,#030615e0); }
+    .union-opening .hero-project figcaption { justify-content:space-between; gap:.4rem; padding:0 1.25rem 1rem; }
+    .union-opening .project-count { display:block; }
+    .union-opening .project-name { font-size:.85rem; }
+    .union-home .logo-strip-label { max-width:none; padding:0; margin:0; border:0; }
+    .union-home .logo-strip-inner { display:flex; flex-direction:column; gap:1rem; }
+    .union-home .logos-row { gap:.7rem 1.4rem; }
+    .union-home .expertise-grid,.format-pair { grid-template-columns:1fr; gap:1.85rem; }
+    .union-home .configurator { padding:2rem 0; }
+    .union-home .config-left h2 { font-size:2.15rem; }
+    .union-home .config-left p { font-size:1rem; margin:0; }
+    .union-home .config-reassurance { margin-top:.85rem; padding-left:.65rem; font-size:.9rem; }
+    .union-home .config-container { gap:1.25rem; grid-template-columns:minmax(0,1fr); }
+    .union-home .config-form { padding:1.1rem; }
+    .union-home .config-form textarea { min-height:95px; }
+    .union-home .case-card { min-height:275px; }
+    .union-service .service-hero { padding:2.25rem 0; }
+    .union-service .service-lead { font-size:1.07rem; }
+    .union-service .service-actions { gap:1rem; }
+    .venue-page .venue-hero { padding:3.5rem 0 !important; }
+}

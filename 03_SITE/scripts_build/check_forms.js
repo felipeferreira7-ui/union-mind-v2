@@ -17,7 +17,7 @@ const assert = require('node:assert/strict');
             const leadEvents = [];
             const alerts = [];
             const successPanel = { hidden: true };
-            const errorPanel = { textContent: '' };
+            const errorPanel = { textContent: '', focus() {} };
             const span = { innerText: '', textContent: '', removeAttribute() {} };
             const button = { disabled: false, style: {}, querySelector: () => span };
             const form = {
@@ -27,7 +27,7 @@ const assert = require('node:assert/strict');
                 reset: () => { reset = true; }
             };
             const context = vm.createContext({
-                document: { documentElement: { lang: language === 'pt' ? 'pt-BR' : 'en' }, getElementById: id => id === 'checklist-error' ? errorPanel : id === 'checklist-success' ? successPanel : form, addEventListener() {} },
+                document: { documentElement: { lang: language === 'pt' ? 'pt-BR' : 'en' }, getElementById: id => ['checklist-error','brief-status'].includes(id) ? errorPanel : id === 'checklist-success' ? successPanel : form, addEventListener() {} },
                 FormData: class {},
                 UnionUI: {
                     lead: id => leadEvents.push(id),
@@ -63,7 +63,7 @@ const assert = require('node:assert/strict');
             const visibleText = span.innerText || span.textContent || button.textContent;
             assert.ok(visibleText.length > 0 && !visibleText.includes('<span'));
             if (outcome !== 'success') {
-                const errorText = checklist ? errorPanel.textContent : alerts[0];
+                const errorText = checklist || file === 'index.html' ? errorPanel.textContent : alerts[0];
                 assert.ok(errorText.includes(language === 'en' ? 'We could not' : 'Não foi possível enviar'));
                 assert.ok(!/SENDING|Enviando|Sending/.test(visibleText));
             }

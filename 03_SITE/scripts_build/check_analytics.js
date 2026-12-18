@@ -56,7 +56,7 @@ function visit(url, referrer, storageEnabled = true) {
     listeners.DOMContentLoaded();
     return {
         ui: ctx.UnionUI, inputs, click(href, dataset = {}) {
-            listeners.click({ target: { closest() { return { href, dataset, hostname: new URL(href).hostname }; } } });
+            listeners.click({ target: { closest() { return { href, dataset, protocol: new URL(href).protocol, hostname: new URL(href).hostname }; } } });
         }
     };
 }
@@ -69,16 +69,19 @@ assert.equal(briefing.inputs.get('utm_campaign').value, 'private-name');
 assert.equal(briefing.inputs.get('estagio_briefing').value, 'planning');
 assert.equal(briefing.inputs.get('servico').value, 'convencoes-de-vendas');
 briefing.ui.lead('config-form');
+briefing.click('https://unionmind.solutions/en/?service=summits&stage=brief#configurador');
 briefing.ui.lead('labs-form');
 briefing.ui.lead('unknown');
-briefing.click('mailto:felipe@unionmind.solutions?subject=Fornecedor', { contactIntent: 'supplier' });
+briefing.click('https://www.youtube.com/watch?v=sample', { film: 'danone' });
 briefing.click('https://wa.me/0000');
 briefing.click('https://unionmind.solutions/assets/downloads/guide.pdf', { download: 'convention-checklist' });
 briefing.click('https://unionmind.solutions/insights/');
-assert.deepEqual(events.map(x => x.name), ['generate_lead', 'supplier_click', 'whatsapp_click', 'checklist_download_click']);
+assert.deepEqual(events.map(x => x.name), ['generate_lead', 'briefing_click', 'case_video_click', 'whatsapp_click', 'checklist_download_click']);
+assert.equal(events[1].params.service, 'summits');
+assert.equal(events[1].params.stage, 'brief');
 assert.equal(events[0].params.lead_source, 'linkedin');
 assert.ok(!/private-name|example.org|mailto:|wa\.me/.test(JSON.stringify(events)));
 const noStorage = visit('https://unionmind.solutions/?stage=other', '', false);
 assert.equal(noStorage.inputs.has('estagio_briefing'), false);
 assert.equal(noStorage.inputs.get('origem_visita').value, 'direct_or_unknown');
-console.log('PASS: landing survives navigation, valid briefing stage, distinct supplier/WhatsApp/PDF clicks, no personal or free-form campaign data in commercial GA4 events.');
+console.log('PASS: landing survives navigation, valid briefing stage, distinct briefing/WhatsApp/PDF clicks, no personal or free-form campaign data in commercial GA4 events.');

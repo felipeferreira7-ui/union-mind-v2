@@ -1,8 +1,8 @@
 # Union Mind — manual do site
 
-Atualizado em 01/12/2026. Site estático publicado no GitHub Pages em [unionmind.solutions](https://unionmind.solutions/). A fonte de verdade é esta pasta; o repositório público contém somente `03_SITE` e o workflow de publicação.
+Atualizado em 17/12/2026. Site estático publicado no GitHub Pages em [unionmind.solutions](https://unionmind.solutions/). A fonte de verdade é esta pasta; o repositório público contém somente `03_SITE` e o workflow de publicação.
 
-## Estado publicado
+## Referência em produção em 01/12/2026
 
 - 124 páginas públicas: português e inglês em URLs próprias, incluindo serviços, insights, espaços, dois cases anônimos e a página de captura.
 - Captação: `/checklist-convencao.html` entrega o PDF `assets/downloads/checklist-convencao-corporativa-union-mind.pdf` após formulário aceito pelo Formspree `xzdawggb`.
@@ -67,3 +67,11 @@ Os quatro endereços legados (`/sobre-nos`, `/portfolio` e dois serviços antigo
 - As páginas de espaços são úteis como diretório, mas parte delas compartilha modelos; ampliar conteúdo específico só com pesquisa confirmada.
 - Search Console pode levar tempo para reprocessar sitemap e indexar páginas. Acompanhar, não prometer ranking.
 - Para reverter uma publicação, usar o histórico Git documentado em `05_KNOWLEDGE_BASE/migracao/CONTEXTO_ATUAL_20260917.md`.
+
+## Prévia de 17/12/2026 · aguarda aprovação para publicar
+
+A home apresenta eventos corporativos e experiências de marca. Há 64 páginas por idioma, incluindo encontros de liderança e summits. Cada um dos seis serviços leva sua identificação até o briefing. A etapa é opcional e muda a pergunta inicial. Locais escolhidos no diretório podem ser alterados. Evitar endereços de e-mail expostos, convites a fornecedores e recrutamento na jornada de contratação.
+
+Depois dos testes, iniciar a prévia com `python3 -B scripts_build/preview.py 8787` nesta pasta. Abrir [home local](http://127.0.0.1:8787/) ou [briefing](http://127.0.0.1:8787/#configurador). O aviso no formulário indica envio simulado. O servidor local bloqueia envios externos e limita as rotas. Links externos como WhatsApp continuam sendo links reais. Reiniciar se a lista de arquivos ou o sitemap mudar. As imagens de compartilhamento em `assets/social/` estão prontas. Para recriá-las no Mac, usar `swift scripts_build/social_cards.swift` antes da geração.
+
+O formulário aceito aciona `generate_lead` e chega para avaliação comercial. O site mede `briefing_click`, `whatsapp_click`, pedidos e cliques do guia e consultas ao Labs separadamente. Verificar a qualificação na carteira privada. Sem novos testes externos ou publicação até autorização.

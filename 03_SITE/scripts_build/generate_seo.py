@@ -66,7 +66,7 @@ venuesC = [
     { 'id': 'um-rooftop', 'name': 'UM Rooftop', 'bairro': 'Vila Olímpia' },
     { 'id': 'wtc-events-center', 'name': 'WTC Events Center', 'bairro': 'Berrini' },
     { 'id': 'grupo-bisutti', 'name': 'Grupo Bisutti', 'bairro': 'Vila Olímpia' },
-    { 'id': 'jk-iguatemi-eventos', 'name': 'JK Iguatemi Espaços', 'bairro': 'Vila Olímpia' },
+    { 'id': 'jk-iguatemi-eventos', 'name': 'JK Iguatemi', 'bairro': 'Vila Olímpia' },
     { 'id': 'palacio-tangara', 'name': 'Palácio Tangará', 'bairro': 'Morumbi' },
     { 'id': 'arca-eventos-pinheiros', 'name': 'Arca Eventos Pinheiros', 'bairro': 'Pinheiros' },
     { 'id': 'grand-hyatt-sao-paulo', 'name': 'Grand Hyatt São Paulo', 'bairro': 'Brooklin' },
@@ -89,17 +89,31 @@ venuesD = [
 base = Path(base_dir)
 out_dir = base / 'espacos'
 all_venues = venuesA + venuesB + venuesC + venuesD
+details = {
+    'bourbon-atibaia-resort': 'bourbon_atibaia.json',
+    'jk-iguatemi-eventos': 'jk_iguatemi.json',
+}
+feminine = {'costa-do-sauipe', 'arca-eventos-pinheiros', 'faria-lima', 'berrini',
+            'paulista', 'vila-olimpia', 'chacara-santo-antonio'}
 for template, venues in [(catA_HTML, venuesA), (catB_HTML, venuesB), (catC_HTML, venuesC), (catD_HTML, venuesD)]:
     for venue in venues:
         content = template
-        if venue['id'] == 'bourbon-atibaia-resort':
+        if venue['id'] in details:
             match = re.search(r'const localTranslations = (\{.*?\n\});', content, re.S)
             translations = json.loads(match[1])
-            detail = json.loads((base / 'scripts_build/bourbon_atibaia.json').read_text(encoding='utf-8'))
+            detail = json.loads((base / 'scripts_build' / details[venue['id']]).read_text(encoding='utf-8'))
+            if 'metadata' in detail:
+                meta = json.dumps(detail.pop('metadata'), ensure_ascii=False)
+                content = re.sub(r'const pageMetadata = .*?;', lambda _: 'const pageMetadata = ' + meta + ';', content)
             for lang, entries in detail.items():
+                unknown = entries.keys() - translations[lang].keys()
+                if unknown:
+                    raise ValueError(f"{venue['id']} {lang} unknown translation keys: {unknown}")
                 translations[lang].update(entries)
             content = content[:match.start(1)] + json.dumps(translations, ensure_ascii=False, indent=4) + content[match.end(1):]
+        prep = 'na' if venue['id'] in feminine else ('em' if venue['id'] in {'alphaville', 'clara-resorts'} else 'no')
         values = {
+            '[VENUE_PREP]': prep,
             '[VENUE_NAME]': venue['name'], '[BAIRRO_NOME]': venue['name'],
             '[URL_SLUG]': venue['id'], '[VENUE_BAIRRO]': venue.get('bairro', ''),
             '[VENUE_WA]': urllib.parse.quote(venue['name']), '[VENUE_ENC]': urllib.parse.quote(venue['name']),
@@ -115,7 +129,9 @@ for template, venues in [(catA_HTML, venuesA), (catB_HTML, venuesB), (catC_HTML,
 sections = []
 for i, (title, venues) in enumerate([('Hotéis e resorts', venuesA), ('Pavilhões e centros de convenções', venuesB), ('Espaços urbanos', venuesC), ('Regiões corporativas', venuesD)]):
     links = ''.join('<li><a href="' + v['id'] + '.html">' + html.escape(v['name']) + '</a></li>' for v in venues)
-    sections.append('<section><h2 data-i18n="category-' + str(i) + '">' + title + '</h2><ul>' + links + '</ul></section>')
+    sections.append(f'<section id="grupo-{i}"><h2 data-i18n="category-{i}">{title}</h2>'
+                    f'<p data-i18n="guide-{i}"></p><ul>{links}</ul>'
+                    '<a href="#formatos" class="directory-return" data-i18n="directory-return">Voltar aos formatos ↑</a></section>')
 directory = (base / 'scripts_build/space_directory.html').read_text(encoding='utf-8').replace('[DIRECTORY_SECTIONS]', ''.join(sections))
 (out_dir / 'index.html').write_text(directory, encoding='utf-8')
 paths = ['/', '/labs.html', '/checklist-convencao.html', '/espacos/', '/insights/']
