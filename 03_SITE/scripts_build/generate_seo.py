@@ -134,7 +134,7 @@ for i, (title, venues) in enumerate([('Hotéis e resorts', venuesA), ('Pavilhõe
                     '<a href="#formatos" class="directory-return" data-i18n="directory-return">Voltar aos formatos ↑</a></section>')
 directory = (base / 'scripts_build/space_directory.html').read_text(encoding='utf-8').replace('[DIRECTORY_SECTIONS]', ''.join(sections))
 (out_dir / 'index.html').write_text(directory, encoding='utf-8')
-paths = ['/', '/labs.html', '/checklist-convencao.html', '/espacos/', '/insights/']
+paths = ['/', '/event-production-brazil.html', '/labs.html', '/checklist-convencao.html', '/espacos/', '/insights/']
 paths += ['/espacos/' + v['id'] + '.html' for v in all_venues]
 paths += ['/insights/' + p.name for p in sorted((base / 'insights').glob('*.html')) if p.name != 'index.html']
 # No artificial modification dates: update lastmod only with verified editorial history.

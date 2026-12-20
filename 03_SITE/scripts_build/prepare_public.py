@@ -9,7 +9,7 @@ SOURCE = Path(__file__).resolve().parents[1]
 def prepare(destination):
     # Refuse reuse so stale files cannot silently survive an earlier build.
     destination.mkdir(parents=True, exist_ok=False)
-    for name in ['index.html', 'labs.html', 'checklist-convencao.html', '404.html', 'CNAME', 'robots.txt',
+    for name in ['index.html', 'event-production-brazil.html', 'labs.html', 'checklist-convencao.html', '404.html', 'CNAME', 'robots.txt',
                  'sitemap.xml', 'llms.txt', 'llms-full.txt', 'favicon.ico',
                  'favicon.png', 'style.css', 'style-v2.css']:
         shutil.copy2(SOURCE / name, destination / name)
