@@ -1,8 +1,13 @@
 # Union Mind — manual do site
 
-Atualizado em 17/12/2026. Site estático publicado no GitHub Pages em [unionmind.solutions](https://unionmind.solutions/). A fonte de verdade é esta pasta; o repositório público contém somente `03_SITE` e o workflow de publicação.
+Site estático publicado no GitHub Pages em [unionmind.solutions](https://unionmind.solutions/). A fonte de verdade é esta pasta; o repositório público contém somente `03_SITE` e o workflow de publicação.
 
-## Referência em produção em 01/12/2026
+## Produção atual
+136 URLs no sitemap, 68 pares PT/EN. A página de produção internacional em `/event-production-brazil.html` e `/en/event-production-brazil.html` recebe links das homes e das páginas de eventos corporativos. Insights inclui os artigos sobre lançamento de produto, encontro de líderes e kickoff no Brasil.
+
+Para verificar a publicação, compare o domínio com a saída de prepare_public.py após gerar espaços e idiomas na ordem do workflow. Edite o rodapé de espaços nos quatro modelos em templates e em scripts_build/space_directory.html. Mantenha a seta de links traduzidos nos dois dicionários.
+
+## Referência histórica em 01/12/2026
 
 - 124 páginas públicas: português e inglês em URLs próprias, incluindo serviços, insights, espaços, dois cases anônimos e a página de captura.
 - Captação: `/checklist-convencao.html` entrega o PDF `assets/downloads/checklist-convencao-corporativa-union-mind.pdf` após formulário aceito pelo Formspree `xzdawggb`.
