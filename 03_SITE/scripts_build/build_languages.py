@@ -162,7 +162,7 @@ def shared(tree, path, lang):
             key = 'src' if n.tag=='script' else 'href'
             base = a.get(key,'').split('?')[0]
             if base in ['/style-v2.css','/scripts/site-ui.js']:
-                a[key] = base + '?v=20261217'
+                a[key] = base + ('?v=20261219' if base.endswith('.css') else '?v=20261217')
         if n.tag=='script' and not a.get('src') and 'www.clarity.ms/tag/' in n.render():
             guard = "if (['unionmind.solutions','www.unionmind.solutions'].includes(location.hostname))"
             raw = ''.join(c.render() for c in n.children)
@@ -264,7 +264,7 @@ def build(source, path, paths, lang):
             if not u.netloc:
                 a[attr]=urlunsplit(('', '',target,query,resolved.fragment))
                 if target in ['/style-v2.css', '/scripts/site-ui.js']:
-                    a[attr]=target+'?v=20261217'
+                    a[attr]=target + ('?v=20261219' if target.endswith('.css') else '?v=20261217')
         if a.get('id') in ['btn-pt','btn-en']:
             selected = a['id']=='btn-'+lang
             n.tag='a';a.pop('onclick',None);a.pop('type',None);a.pop('aria-pressed',None)
