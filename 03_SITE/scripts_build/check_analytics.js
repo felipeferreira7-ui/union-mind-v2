@@ -85,3 +85,15 @@ const noStorage = visit('https://unionmind.solutions/?stage=other', '', false);
 assert.equal(noStorage.inputs.has('estagio_briefing'), false);
 assert.equal(noStorage.inputs.get('origem_visita').value, 'direct_or_unknown');
 console.log('PASS: landing survives navigation, valid briefing stage, distinct briefing/WhatsApp/PDF clicks, no personal or free-form campaign data in commercial GA4 events.');
+
+for (const [name, expected] of [['perfil', 'perfil'], ['private-name', undefined]]) {
+    const window = {};
+    const location = new URL('https://unionmind.solutions/?utm_source=linkedin&utm_medium=social&utm_campaign=' + name + '&email=private@example.org');
+    const document = {title:'Union',referrer:'',createElement:()=>({}),head:{appendChild(){}}};
+    vm.runInNewContext(code, {window, location, document, URL, Date});
+    const settings = window.dataLayer.find(entry => entry[0] === 'config')[2];
+    assert.equal(settings.campaign_name, expected);
+    assert.equal(settings.campaign_source, expected && 'linkedin');
+    assert.ok(!JSON.stringify(window.dataLayer).includes('private'));
+}
+console.log('PASS: approved attribution and rejection of unknown campaigns');

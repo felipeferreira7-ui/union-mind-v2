@@ -21,7 +21,20 @@
         page_referrer: referrer,
         page_title: document.title
     });
+    // Forward only known campaign pairs, never raw query values or recipient IDs.
+    const params = new URL(location.origin + location.pathname + location.search).searchParams;
+    const campaigns = [
+        ['linkedin', 'social', 'perfil'], ['linkedin', 'social', 'pagina'],
+        ['union', 'email', 'assinatura'], ['union', 'email', 'prospeccao'],
+        ['whatsapp', 'messaging', 'portfolio']
+    ];
+    const match = campaigns.find(values => ['utm_source','utm_medium','utm_campaign']
+        .every((key,i) => params.get(key) === values[i]));
+    const attribution = match ? {
+        campaign_source: match[0], campaign_medium: match[1], campaign_name: match[2]
+    } : {};
     window.gtag('config', measurementId, {
+        ...attribution,
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false

@@ -187,7 +187,7 @@ def build(source, path, paths, lang):
             (n.tag == 'noscript' and 'GTM-M2MTZZXD' in n.render()) or
             (n.tag == 'script' and n.attrs.get('src','').startswith('/scripts/analytics.js'))
         )]
-    head.children.append(Node('script', [('src','/scripts/analytics.js?v=20261201'),('defer',None)]))
+    head.children.append(Node('script', [('src','/scripts/analytics.js?v=20261220'),('defer',None)]))
     head.children = [n for n in head.children if not (n.tag == 'link' and n.attrs.get('hreflang'))]
     for code, href in [('pt-BR', ORIGIN+path), ('en', ORIGIN+en_path), ('x-default', ORIGIN+path)]:
         head.children.append(Node('link', [('rel','alternate'),('hreflang',code),('href',href)]))
