@@ -21,6 +21,10 @@ LEGACY = {'sobre-nos': '/#fundador', 'portfolio': '/#cases',
 # This campaign page has reviewed English copy that is not a line-for-line
 # translation of the Portuguese lead form.
 MANUAL_ENGLISH = {
+    '/insights/lancamento-de-produto.html',
+    '/insights/encontro-de-lideres-decisao.html',
+    '/insights/sales-kickoff-brasil.html',
+
     '/checklist-convencao.html',
     '/insights/case-convencao-mensagem-operacao.html',
     '/insights/case-convencao-abertura-de-portas.html',
